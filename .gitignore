@@ -1,0 +1,7 @@
+server/venv
+server/.env
+server/__pycache__
+
+client/.next
+client/node_modules
+
