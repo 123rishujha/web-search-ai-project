@@ -1,4 +1,4 @@
-import { Message } from "@/app/page";
+import { Message, SearchInfo } from "@/app/page";
 import React, { useRef, useEffect } from "react";
 
 interface messageProp {
@@ -26,7 +26,7 @@ const PremiumTypingAnimation = () => {
   );
 };
 
-const SearchStages = ({ searchInfo }: any) => {
+const SearchStages = ({ searchInfo }: { searchInfo: SearchInfo }) => {
   if (!searchInfo || !searchInfo.stages || searchInfo.stages.length === 0)
     return null;
 

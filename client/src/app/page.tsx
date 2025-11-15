@@ -4,10 +4,11 @@ import InputBar from "@/components/InputBar";
 import MessageArea from "@/components/MessageArea";
 import React, { useState } from "react";
 
-interface SearchInfo {
+export interface SearchInfo {
   stages: string[];
   query: string;
-  urls: string[];
+  urls: string[] | string;
+  error?: string;
 }
 
 export interface Message {
