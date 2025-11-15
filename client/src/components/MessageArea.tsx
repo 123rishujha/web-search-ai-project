@@ -1,4 +1,9 @@
+import { Message } from "@/app/page";
 import React, { useRef, useEffect } from "react";
+
+interface messageProp {
+  messages: Message[];
+}
 
 const PremiumTypingAnimation = () => {
   return (
@@ -185,7 +190,7 @@ const SearchStages = ({ searchInfo }: any) => {
   );
 };
 
-const MessageArea = ({ messages }: any) => {
+const MessageArea = ({ messages }: messageProp) => {
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const scrollToBottom = () => {
@@ -202,7 +207,7 @@ const MessageArea = ({ messages }: any) => {
       style={{ minHeight: 0 }}
     >
       <div className="max-w-4xl mx-auto p-6">
-        {messages.map((message: any, index: any) => (
+        {messages.map((message: Message, index: number) => (
           <div
             key={message.id}
             className={`flex ${
