@@ -64,7 +64,7 @@ pydantic_core==2.33.2
 Pygments==2.19.2
 python-dateutil==2.9.0.post0
 python-dotenv==1.1.1
-pywin32==311
+pywin32==311; platform_system == "Windows"
 PyYAML==6.0.2
 pyzmq==27.1.0
 regex==2025.9.1

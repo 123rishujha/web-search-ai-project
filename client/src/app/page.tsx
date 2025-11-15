@@ -74,7 +74,8 @@ const Home = () => {
 
         // Create URL with checkpoint ID if it exists
         // let base_url = "https://perplexity-api.onrender.com/";
-        let base_url = "http://localhost:8000/";
+        // let base_url = "http://localhost:8000/";
+        let base_url = "https://web-search-agent-mp8f.onrender.com/"
         let url = `${base_url}chat_stream/${encodeURIComponent(userInput)}`;
         if (checkpointId) {
           url += `?checkpoint_id=${encodeURIComponent(checkpointId)}`;
