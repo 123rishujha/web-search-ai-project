@@ -31,7 +31,7 @@ const Home = () => {
   const [currentMessage, setCurrentMessage] = useState("");
   const [checkpointId, setCheckpointId] = useState(null);
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: any) => {
     e.preventDefault();
     if (currentMessage.trim()) {
       // First add the user message to the chat
@@ -75,7 +75,7 @@ const Home = () => {
         // Create URL with checkpoint ID if it exists
         // let base_url = "https://perplexity-api.onrender.com/";
         // let base_url = "http://localhost:8000/";
-        let base_url = "https://web-search-agent-mp8f.onrender.com/"
+        let base_url = "https://web-search-agent-mp8f.onrender.com/";
         let url = `${base_url}chat_stream/${encodeURIComponent(userInput)}`;
         if (checkpointId) {
           url += `?checkpoint_id=${encodeURIComponent(checkpointId)}`;
@@ -84,7 +84,7 @@ const Home = () => {
         // Connect to SSE endpoint using EventSource
         const eventSource = new EventSource(url);
         let streamedContent = "";
-        let searchData = null;
+        let searchData: any = null;
         let hasReceivedContent = false;
 
         // Process incoming messages

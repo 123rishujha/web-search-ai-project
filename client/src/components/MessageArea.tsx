@@ -21,7 +21,7 @@ const PremiumTypingAnimation = () => {
   );
 };
 
-const SearchStages = ({ searchInfo }) => {
+const SearchStages = ({ searchInfo }: any) => {
   if (!searchInfo || !searchInfo.stages || searchInfo.stages.length === 0)
     return null;
 
@@ -106,7 +106,7 @@ const SearchStages = ({ searchInfo }) => {
                 <div className="pl-2 space-y-2">
                   <div className="flex flex-wrap gap-2">
                     {Array.isArray(searchInfo.urls) ? (
-                      searchInfo.urls.map((url, index) => (
+                      searchInfo.urls.map((url: string, index: number) => (
                         <div
                           key={index}
                           className="bg-white text-xs px-3 py-2 rounded-lg border border-gray-200 shadow-sm truncate max-w-[220px] transition-all duration-200 hover:shadow-md hover:border-teal-300 hover:bg-teal-50 cursor-pointer group"
@@ -185,8 +185,8 @@ const SearchStages = ({ searchInfo }) => {
   );
 };
 
-const MessageArea = ({ messages }) => {
-  const messagesEndRef = useRef(null);
+const MessageArea = ({ messages }: any) => {
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -202,7 +202,7 @@ const MessageArea = ({ messages }) => {
       style={{ minHeight: 0 }}
     >
       <div className="max-w-4xl mx-auto p-6">
-        {messages.map((message, index) => (
+        {messages.map((message: any, index: any) => (
           <div
             key={message.id}
             className={`flex ${
